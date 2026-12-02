@@ -1,1 +1,76 @@
 
+#include <iostream>
+#include <string>
+using namespace std;
+
+class QuizQuestion {
+private:
+    string questionText;
+    string correctAnswer;
+    int points;
+
+public:
+    // Constructor
+    QuizQuestion(string text, string answer, int pointValue) {
+        questionText = text;
+        correctAnswer = answer;
+        points = pointValue;
+    }
+
+    // Display the question and its point value
+    void displayQuestion() const {
+        cout << questionText << endl;
+        cout << "Points: " << points << endl;
+    }
+
+    // Check whether the player's answer is correct
+    bool checkAnswer(const string& playerAnswer) const {
+        return playerAnswer == correctAnswer;
+    }
+
+    // Getter
+    int getPoints() const {
+        return points;
+    }
+};
+
+int main() {
+    QuizQuestion question1(
+        "How many sides does a hexagon have?", "6", 10);
+    QuizQuestion question2(
+        "How many minutes are in two hours?", "120", 10);
+
+    string playerAnswer;
+    int score = 0;
+
+    cout << "General Knowledge Quiz\n";
+    cout << "Enter each answer as a number.\n\n";
+
+    question1.displayQuestion();
+    cout << "Your answer: ";
+    getline(cin, playerAnswer);
+
+    if (question1.checkAnswer(playerAnswer)) {
+        cout << "Correct!\n";
+        score += question1.getPoints();
+    } else {
+        cout << "Incorrect.\n";
+    }
+
+    cout << endl;
+    question2.displayQuestion();
+    cout << "Your answer: ";
+    getline(cin, playerAnswer);
+
+    if (question2.checkAnswer(playerAnswer)) {
+        cout << "Correct!\n";
+        score += question2.getPoints();
+    } else {
+        cout << "Incorrect.\n";
+    }
+
+    cout << "\nFinal score: " << score << " out of "
+         << question1.getPoints() + question2.getPoints() << endl;
+
+    return 0;
+}
