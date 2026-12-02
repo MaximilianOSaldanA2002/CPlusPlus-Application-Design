@@ -1,1 +1,29 @@
+# C++ Application Design
 
+**Student:** Maximiliano Saldana  
+**Course:** [CIS-25-PROGRAMMNG USING C++](https://peralta.instructure.com/courses/87757)
+
+## Planned Application
+
+**General Knowledge Quiz**
+
+I plan to build a simple C++ console quiz with multiple-choice questions about topics like geography, history, science, and sports. The player will choose an answer for each question, see whether it was correct, and get a final score at the end.
+
+## Completed Modules
+
+- [Add the official titles of your completed modules from Canvas.]
+
+## How to Run the Application
+
+Once `GeneralKnowledgeQuiz.cpp` is available in this repository:
+
+1. Download or clone the repository.
+2. Open a terminal in the folder containing `GeneralKnowledgeQuiz.cpp`.
+3. Compile the program with `g++`:
+
+   ```bash
+   g++ -std=c++17 GeneralKnowledgeQuiz.cpp -o GeneralKnowledgeQuiz
+   ```
+
+4. Run `./GeneralKnowledgeQuiz` on macOS or Linux, or `.\GeneralKnowledgeQuiz.exe` in Windows PowerShell.
+5. Enter the letter of your answer and press Enter. Your final score will appear after the last question.
